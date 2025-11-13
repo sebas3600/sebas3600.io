@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRINDO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Roboto', sans-serif; }
+        /* Simplified animations + Why section */
+        .left-floating { position: fixed; bottom: 20px; left: 20px; display:flex; flex-direction:column; gap:10px; z-index:999; }
+        .left-btn { width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,0.08); transition:transform .18s; background:#fff; color:#2D8A3E; border:2px solid rgba(45,138,62,0.12); }
+        .left-btn.primary { background:#2D8A3E; color:#fff; border:none; }
+        .simple-fade { animation: simpleFade .6s ease forwards; opacity:0; transform: translateY(12px); }
+        @keyframes simpleFade { to { opacity:1; transform: translateY(0); } }
+        .why-section { margin-top:24px; }
+        .why-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; max-width:980px; margin:0 auto; }
+        .why-card { background:#fff; border-radius:10px; padding:14px; display:flex; gap:10px; align-items:flex-start; box-shadow:0 8px 20px rgba(16,24,40,0.04); }
+        .why-icon { font-size:26px; color:#2D8A3E; min-width:36px; display:flex; align-items:center; justify-content:center; }
+        .why-card h4 { margin:0; font-weight:700; font-size:1rem; }
+        .why-card p { margin:0; color:#6b7280; font-size:0.93rem; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 relative">
+
+    <!-- Video de fondo con transparencia -->
+    <div class="absolute inset-0 z-0 pointer-events-none">
+        <video autoplay loop muted playsinline class="w-full h-full object-cover opacity-30">
+            <source src="https://videocdn.cdnpk.net/videos/ad3515a6-ac5c-438e-9440-132bacb4ab17/horizontal/previews/clear/small.mp4?token=exp=1758690602~hmac=9dd634401574b86dec7a5f437f8c34764d0b7c9d134a690964a0bb67875a82e5" type="video/mp4">
+            Tu navegador no soporta el video.
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-b from-green-100 via-transparent to-white opacity-60"></div>
+    </div>
+
+    <!-- Elementos decorativos flotantes -->
+    <div class="fixed top-8 left-8 z-20 hidden md:block">
+        <i class="fa-solid fa-utensils text-green-500 text-5xl floating-icon"></i>
+    </div>
+    <div class="fixed bottom-8 right-8 z-20 hidden md:block">
+        <i class="fa-solid fa-star text-yellow-400 text-5xl floating-icon"></i>
+    </div>
+
+    <!-- Contenedor principal de la aplicación -->
+    <div class="relative z-10 max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Navegación superior con logo y avatar -->
+        <header class="flex justify-between items-center py-4 md:py-6 border-b border-gray-100 bg-white/80 backdrop-blur rounded-xl shadow-md">
+            <div class="flex items-center gap-3">
+                <img src="/imagenes locales/logo.jpg" alt="Logo" class="w-10 h-10 rounded-full shadow-md border border-green-200">
+                <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">BRINDO</h1>
+            </div>
+            <nav class="flex gap-2 md:gap-4 items-center">
+                <a href="#" onclick="renderHomePage()" class="text-sm font-medium text-gray-600 hover:text-green-700 transition-colors">Inicio</a>
+                <a href="#" onclick="renderChefList()" class="bg-green-600 text-white text-sm font-medium py-2 px-4 rounded-full hover:bg-green-700 transition-colors shadow flex items-center gap-2"><i class="fa-solid fa-hat-chef"></i> Ver Chefs</a>
+                <a href="#" onclick="renderContactPage()" class="text-sm font-medium text-gray-600 hover:text-blue-700 transition-colors flex items-center gap-2"><i class="fa-solid fa-envelope"></i> Contacto</a>
+                <a href="#" onclick="renderProjectPage()" class="text-sm font-medium text-gray-600 hover:text-yellow-600 transition-colors flex items-center gap-2"><i class="fa-solid fa-circle-info"></i> Proyecto</a>
+                <img src="/imagenes locales/logo.jpg" alt="Usuario" class="w-8 h-8 rounded-full border border-gray-300 shadow-sm ml-2">
+            </nav>
+        </header>
+
+        <!-- Contenido principal dinámico con animación -->
+        <main id="app-content" class="mt-8 animate-fadeIn transition-all duration-700">
+            <!-- La página de inicio se cargará aquí inicialmente -->
+        </main>
+
+        <!-- Pie de página profesional -->
+        <footer class="mt-16 py-8 border-t border-gray-200 text-center text-gray-500 bg-white/70 rounded-xl shadow-sm">
+            <div class="flex flex-wrap justify-center gap-6 mb-4">
+                <a href="#" class="hover:text-green-600 transition"><i class="fa-brands fa-facebook text-xl"></i></a>
+                <a href="#" class="hover:text-blue-600 transition"><i class="fa-brands fa-twitter text-xl"></i></a>
+                <a href="#" class="hover:text-pink-500 transition"><i class="fa-brands fa-instagram text-xl"></i></a>
+                <a href="#" class="hover:text-red-600 transition"><i class="fa-brands fa-youtube text-xl"></i></a>
+            </div>
+            <div>
+                &copy; 2025 BRINDO. Todos los derechos reservados.
+            </div>
+        </footer>
+    </div>
+
+    <!-- Floating Buttons -->
+    <div class="left-floating" aria-hidden="false">
+        <div class="left-btn primary" id="left-contact-btn" title="Contactar" onclick="showMessage('Contacto rápido','Llama o escribe al: +57 310 000 0000')">📞</div>
+        <div class="left-btn secondary" id="left-fav-btn" title="Favoritos" onclick="toggleFavBadge()">★<span id="left-fav-badge" class="favorites-badge" style="top:-6px;right:-6px;"></span></div>
+    </div>
+    <div class="favorites-button" onclick="showMessage('Función de Favoritos', 'Esta característica está en desarrollo. Podrás guardar tus profesionales favoritos pronto.')"> ❤️ <span class="favorites-badge" id="favorites-count">0</span> </div>
+    <div class="chat-button" onclick="showMessage('Chat de Soporte', 'El chat con soporte 24/7 estará disponible al confirmar tu reserva. Por ahora, usa nuestros contactos.')"> 💬 </div>
+
+    <script>
+        // Página de inicio
+        function renderHomePage() {
+            const appContent = document.getElementById('app-content');
+            appContent.innerHTML = `
+                <section class="text-center py-12">
+                    <div class="flex justify-center mb-6 gap-4">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Logo" class="w-16 h-16 rounded-full shadow-lg border border-green-200 img-anim hover-zoom">
+                        <span class="inline-block bg-green-100 text-green-700 px-4 py-2 rounded-full font-semibold shadow img-anim">¡Nuevo! Reserva tu chef por horas</span>
+                    </div>
+                    <h2 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-4 animate-fadeIn">Bienvenido a BRINDO</h2>
+                    <p class="text-lg sm:text-xl text-gray-700 mb-8 animate-fadeIn">Un proyecto para ayudar a chefs sin experiencia a trabajar por horas y conectar personas con servicios gastronómicos de calidad a bajo costo.</p>
+                    <div class="flex flex-wrap justify-center gap-6 mb-8">
+                        <img src="https://www.shutterstock.com/image-photo/chef-hands-keep-wok-fire-600nw-1758966962.jpg" alt="Chef trabajando" class="rounded-xl shadow-lg w-40 h-32 object-cover img-anim hover-zoom">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80" alt="Plato gourmet" class="rounded-xl shadow-lg w-40 h-32 object-cover img-anim hover-zoom">
+                        <img src="https://objetos-xlk.estaticos-marca.com/uploads/2025/03/25/15820371236011.jpeg" alt="Evento gastronómico" class="rounded-xl shadow-lg w-40 h-32 object-cover img-anim hover-zoom">
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-4 mb-8">
+                        <a href="#" onclick="renderChefList()" class="bg-green-600 text-white text-lg font-medium py-3 px-6 rounded-full hover:bg-green-700 transition transform hover-zoom shadow flex items-center gap-2 btn-anim"><i class="fa-solid fa-hat-chef"></i> Ver Chefs</a>
+                        <a href="#" onclick="renderContactPage()" class="bg-blue-600 text-white text-lg font-medium py-3 px-6 rounded-full hover:bg-blue-700 transition transform hover-zoom shadow flex items-center gap-2 btn-anim"><i class="fa-solid fa-envelope"></i> Contáctanos</a>
+                        <a href="#" onclick="renderProjectPage()" class="bg-yellow-500 text-white text-lg font-medium py-3 px-6 rounded-full hover:bg-yellow-600 transition transform hover-zoom shadow flex items-center gap-2 btn-anim"><i class="fa-solid fa-circle-info"></i> Conoce Nuestro Proyecto</a>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+                        <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center hover:shadow-2xl transition card-anim hover-zoom">
+                            <i class="fa-solid fa-star text-yellow-400 text-3xl mb-2"></i>
+                            <h3 class="font-bold text-lg mb-2">Calidad Garantizada</h3>
+                            <p class="text-gray-600 text-sm">Sistema de calificaciones y reseñas verificadas para asegurar la mejor experiencia.</p>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center hover:shadow-2xl transition card-anim hover-zoom">
+                            <i class="fa-solid fa-clock text-green-500 text-3xl mb-2"></i>
+                            <h3 class="font-bold text-lg mb-2">Reserva Flexible</h3>
+                            <p class="text-gray-600 text-sm">Elige el chef y la duración que necesitas, ¡sin complicaciones!</p>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center hover:shadow-2xl transition card-anim hover-zoom">
+                            <i class="fa-solid fa-users text-blue-500 text-3xl mb-2"></i>
+                            <h3 class="font-bold text-lg mb-2">Para Todos</h3>
+                            <p class="text-gray-600 text-sm">Ideal para eventos, reuniones familiares o cenas privadas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Compact "Por qué elegir Brindo" below features -->
+                    <div class="why-section simple-fade" aria-hidden="false">
+                        <h3 class="text-center text-xl font-bold mb-4">¿Por qué elegir Brindo?</h3>
+                        <div class="why-grid">
+                            <div class="why-card"><div class="why-icon">👨‍🍳</div><div><h4>Profesionales Certificados</h4><p>Chefs y bartenders certificados con experiencia en eventos.</p></div></div>
+                            <div class="why-card"><div class="why-icon">⭐</div><div><h4>Calidad Garantizada</h4><p>Reseñas y calificaciones verificadas.</p></div></div>
+                            <div class="why-card"><div class="why-icon">🕐</div><div><h4>Reserva por Horas</h4><p>Contrata desde 2 hasta 8 horas según tu necesidad.</p></div></div>
+                            <div class="why-card"><div class="why-icon">🍽️</div><div><h4>Menús Personalizados</h4><p>Menús a medida según preferencias y restricciones.</p></div></div>
+                            <div class="why-card"><div class="why-icon">💳</div><div><h4>Pago Seguro</h4><p>Opciones de pago seguras y comprobantes.</p></div></div>
+                            <div class="why-card"><div class="why-icon">📱</div><div><h4>Soporte 24/7</h4><p>Atención disponible para tu reserva y confirmaciones.</p></div></div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        // Página de chefs con tarjetas y animaciones
+        function renderChefList() {
+            const chefs = [
+                {
+                    nombre: "Chef Juan Pérez",
+                    especialidad: "Cocina mexicana y fusión",
+                    imagen: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxAPDw8PDxAPDQ8PDQ8NDw8PDQ8PDQ4NFREWFhYRFRUYHSggGBolHRUVITEhJSkrLi4uFyAzODMsNygtLisBCgoKDg0OFxAQFzcfHR4rKy0rKy8tLS0tLSstLS0tLS0rLSstLS0tLS0tLS8tLSsrKy0tKy0tKy0tLS0tLS0tLf/AABEIAL4BCQMBIgACEQEDEQH/xAAbAAACAwEBAQAAAAAAAAAAAAABAgADBQQGB//EAD4QAAIBAgMFBAgFAgQHAAAAAAECAAMRBBIhBSIxQVEGE2FxIzJSgZGSobEUQnLB4WKCFTPR8BYkU2NzorL/xAAaAQEBAAMBAQAAAAAAAAAAAAAAAQIDBAUG/8QAJBEBAAICAgICAgMBAAAAAAAAAAECAxEhMQQSE0FCUSIyYRT/2gAMAwEAAhEDEQA/APWqJYBFUSy08l5UBaMIIYUYIYDKJBJBIJAZI1OmzkKoLMeAEqlAv4xqtJl9ZWW4uMwIuJ6nZOzVoqCwBqHieOXwEq2hhFquM9wAyrobcb/xOj/nn139uiPHnX+vLxZ6KrsBGByMyMNCG3lv95hYrDtTcowsR8COo8JpvjtTtpvjtXtVBJAZrYBeSCC8BpIJIQYIYDAkEhgvIgwwRhKJAYZJApgIjQQisiKRLSIhEIpYRLS5hEtDFpLHERZYJk2wkkMEKkUxopgQwSQGA1OmzGygsegFzPR9ncKVR2ZcpZrC4s9h+05OzNG7O5/KAo8zqfsJ6IGdmDHxFnXgx/kYCV1UBFjLLzKxO3sOhy5nfkWp0nqIP7gLTpmYjt11rNuodNSrlufDXztMna1HPRaoTvUyCDzIa11/f3To/H0qwPdurEC5XUOB4qdZlYyplYXJyjXLyJmu8xNWN6cTEsu8BMEBM815aGLCYIDQxYbwGgMF4CYRDFhMgkQ0YRBGEAmSC8kIkkl5ICmKRHMEIrIgtHMW0MXescRFjzJthIDDAZVKYLwmLIJIYJIHo+zzjuWtxDHN1PjNYOALk2ABJPQCeU2bje6zDKGza3uQdBwmjtvFsKa00tnqBm14ZVtx95X4Gd+O8fHv9PS8ePeIiDYjFd8d4haf5UY2DD2m6+UpxLLlNyLAcp4HamxO877vKLYiqELCpVqFFd7aKuu6PIW8Zr9nNm1BhMlZRTYoxRVZiE6anjNFrbetSkRxDO2v2pwwqmnRStXq0zqaNM+jP6jwnZszb64tcj3WslzZlyswHHThcXHnx62ycJ2darRazsHdgWcFFIIOq6g/SU7b2c2Co06iNnrYe1UObb2XiD5rmX3yRMdfthnxzes7emJgvK6bXVTcG4B04a6xxOd83MalJJDFMIN4REvGEgaCAwXhBkgvADCLBDFWNAkkF5DCDDFEaEAwQmCACII0EI7FjQAQzJshJJJIUDFMYxTAWSQyQBHxOM/5mgDwbCgDXTOtRrj3jX3RJw7Y/wArOB6Si4qIQPyX3lPO1idJnSdbj9uzwbxTLG3pcRiqaUy7mwAvyvM+vtTu8jNRqFaiXuMpCC2mbW9/ITGp4k4hLWGZbMoY3QkdfDw8JoYWpiACK6OXDaDDvSp0TT5WdrsT7lmT6DjXDEwO1qxq1ClI0aIZsuYNv+NraTg7U7U7zDMxsLhl013iD/pOjtZgTWQoiJRzWz1XxFWtiV1/IBYAzy/a3ELanhKPEsEy3/OTbU8zrxliOWOS8xWdvb7KN6FHiPRKN7jYCwnZK6KZVUdFA+AtHmie3y953aZQxSYSYsjFBHESG8AkyXgghBvCIsIMIsBkvFvJAa8EEMIYRoohhEMEMkASSSQjtEMEMybISKY0BhSGCMYsASQyQBEqKCCDqOFjwIjmKYHitpCrg3sCe7Y2RuACk3yk9R9pv7H7VU3QJWXMRpcG1xbmJoU1p13qYZhmIpLUbTdFybC/XS/vHWZmL7EUGu9POh55XYD6GbonccvofGte2KsuXbPaCjSVmoolxvXILWvwOvnPH9lsI1bGLiawv6Qsim98xvvEfabNfsyQ9hc5dAxLMRc8rnSGts0rQqqhIJQ2YEghutwdI3HUNmTHOSsxL2Bi3nFsN6jYWg9S5Z0zAt6xTMcpPUlcpnbNFo1OnzlqzWZiUimMYhMjEbyXghEIMEhMUmCTQiIDHEIYSQSXgNCIsIhJOIYBJCDJBDAEkkMI7IZJJk2BBCYIVDBaEwQAYpjGWYbDPVbKgufoB1JiI2sRtRIqliAASToABckzTbY7Kaauy56tTu0VbkCys7Mx5ABT9BzmphMDVoHdp4epp6wepSqeWob7ib6+Pae+G6uC098PNbRwLYPEYOudFxFsHXUaha281N/eLqf0rNDFC2g0vH7X4PFYqjSp06BBXF0q1Q97SNqaBvVuRc3K6ac4rh7jPQxI0HCgamv9l5svj1PEPZ8e8VpqZ6ZxwwUDRneoSERFzVHPgP34DmRHpdms5zYnKEG9+HU5l0/6rj1v0DTqWm9sTDHPWqsjoW7ulT7xGRhSVbmwYXF2Y+eUdJqdwOeut/CZ0xR3LDLnmZ1HTz1bZRqIPym5I00ueX2mFicM9JsrqVPLofEGfQHXgOHSU18KlRcrqGHiOB8OkmTBFuY7cOXFF+ft8/MSeh2l2bYXaic49gnfHkecwHUgkEFSOIIsROO9LVnmHFelq9hDFvATMGCEwSSQgiPeJDeA14YsMBowiCOIQ0gghhEjQCGAJJJIR3yQQzJtAxTGgMIWCNaQCQPhqDVGCqLkn3AdT4T1ez8CtFMo1J1Zran+I2Awi0kCjjoWPNm5zoqNlBP+7z0MOGKcz278WL15ntxFL4mn/wBujUc+BdlVforzvtOPAJvVnOpapkB/pQWt8xeds3twSWkkgC0loZIFbC9ryCMdYHYKCegkCAgkjmBc+F5k7Z2ate/J1GjgfQ9RNWhTIFz6zHM3meUrruo3AbMeQFzMbVi0akmIniXzqqhViraEGxEF5rdoaADB11BJQnxEx55l6+ttPNyU9LTAyQXgvMWs14YkYSBxGigwyoYRhEjCEOIYsMAiGCGBJIJIR3CGAQys0kkklZJNjZGy81qlThxVev8AUfDwmZhqWd1T2mA93OexVbacLAW906PHxxady6MGOLTufoYtTit/av8ACM5AFzpKzxX3/adzsVbNPokPtAv72JY/czqnPs5bUqf/AI0+wnTAkkEMCQGKpNzcW/eSp4cTpAgN+ErqG5txtYgePL4cY5sq+QvOYKxFhcM+8zc0Q8APH+ZAmIrMxNOkbW9epyU9PEykUbApSuL+vVOrMfCdy4dVAUCwHAX+/WSq4pqWPLkON+Qk0u3me0VFVVaS/kQuf1E/wfjPMkzf2m5LOz+sRcjppw+k87ecHkf224/LjUwl5LwSTnchhHBlYjiA0N4sIhDiOIgjCA0IgEYQhhJIJIAghMWVGiITFEa8rYEMloyKSQALkmwA5mVYavZ7D3Zqh4KMo/UeP0+835Rs/D91TVDa/Fv1HjOgT0sVfWsQ9HHX1rpzVgXIXgAbn3R1W1tSdec43qsKmgsTquuh6rKamMZSx1IVt4dAdbyfJDp+KWjgv8tB0XL8NP2l84tl1gyGxuM7EHqG3x/9Ttm1pGCQwMYFeKRmRlRzScjdcKGynrY6GZtPbPdbmOC4ZuArXP4Kr0y1D6h4br2N72zcZp1Xy2HMm0DAEEEAg6EEXBHlA48TjlL0aalXNWpawYH0YUszeWn1E7qNLLfUksxYk9bWt5aCZezNiYelWevTw9Gg5BpK1OilNmQkFico5kD4eM2JALzjYZyGPqJvW6nrOqpw89PjOLa1bu6LdSMo8zE9LDyuOfOardc1vsPvMCegtoB1cD4a/vMXG0e7qOvRjbyOo+88/NH25fLr1KmG8S8l5zuI4jiViMDAsEIiAxgYQ4jiII0IYRhEEsEBoJIIEMWEmLeVi0FMsEpEsBlbIPN/YeCyr3rDeb1fBevvnnwZ6vZdbPSQ9FynzGk6fGiJty6fHiJty68sIEghnc7XHi8KTcrxG8pHEN5TMx2ZQKjjKr+jcWPE6Cw4nWb8z8EveVKlZtclR6FEckVDldh4lg2vQATVbFEttcs1cfZzDvSV0cOFzhkzKRoRb9h8ZuGSZlbad3ZadiEbIzHgXHFR5cz1mU2ikcsYrN54aJid4C2W+oB0nAMa5PEDyEbvm45tfITD5q/TP4bfZ6zZnAHL7y2mSCFYceBnPhqZJNmIPMztp0iDcsW0trMq29uWN6xXhYITATFLTY1maee7R199E6Asffwmlj9pCkpNrnlrpeeWd2quWfUubnymrJb6ZRCrEV8mUnkC9vE8B9Zi1apclmNyTcmdu2at3y9Bc/t95m3nBltudODycm7ev6EwCC8gmpyrBGBlYjQHBjiIIwgWCMIgMYQHWPEBjQg3kkgJgAmLeRjEvKxaYjLK1aODKzWCb/Z1yUdejAj3j+J54NNPYeJy1Ct9HW3vGo/ebsFtXhvwTq8PSlrecIMppWOu95mWHwnovQMWA4zj2U27UHs4nEg++szD6MJ0ZdbnXwmOMaKGJxNN90PTp41CeFsvd1PgaaH++SZFvanaxw2HJQjvqhFKiP6ydWt4C59wmVgXWnSRF5KLknUm+pJ63vPN4zHtjMTncnS4o0luzqnXKLm55zdweza9S/ozSQes9YhFA4mw4n6ec48s2yW4h3461x1/lPLTpYgE2uB7520sOWP1vbS0xNjbIetVTEtUdMMpzUqWVQcT0qOCDlTmFBudCTraeuH8TPHgn8mrJnj8VNJFThfzlgqR8sUoJ0xGuIc0zvmQMWHKR5SmtUsD5RKMLbD53y8l1M4Uta/XQeCj+ftL8UbtlHrObk+yJybQrqiEjpZevQTntPcspnUbYGLqZnY9WPwlRi55M4nBPLx5nczKXhvFvJmhisBjAysN4whpBcDGBlQaOGhVgjiVgxwYDiODKwY14Q14CYt5C0qSDGV5oXaJmhi+q9wnsr8ok7lfZX5RLJJ6+ntaV9yvsr8okFJfZX5RLJI0ugtJaGSUC0VqSnioOhGoB06R5IFSUEXUKqnqFAMdgLG9rW1vwtGgYQM1Nt4bOKYqKPRCqrEgIyb40PhkJ8ocTtzDUmyvUGYLmIALWGZRy/WvxlNPs7QClTnYMFBBYAWVnYABQABvtoAIRsCnrv1izXzMWS5Po7H1bad0lrDlreB0ttbDgkGtSBDZCC4G9rp/6t8p6GINt4a7DvV3USoSbgZXZlW3UkqdJXQ2DRRs65r56jrpT3WcOG/Lcj0jGxv8NIlLYFJAuR6qlQuVgyXUq1RgQCthbvagta1mtbQWDoq7YoKVHeI12AJVlKoDTNTMx4AZRf3jrLa2OoobO6Kcne2YgEU9d49BofgZw/8ADeHyClv9yGV1pZ91KgTKHBtmvz48dZfV2QjFmapVJdUDbyalHL029XQqW0917wI+1cILXq0Bdc2rL6uv+h+B6GdVdUVWY0w+UXyqgZz4AdZnt2doEMD3hLly5z2LM6VVZjYWuRWqcNNR0ndXwastQC9NqqCm1WnZa2UXAs1uVzbpeBnptSge79A47xqlMeipnLVQuGSwN2N6bermHA3sRE/xnDBkRqLI71TRytTpXR8yLrZt7Wonq3Iub2sbdP8AgqWpDvKpFIbgvTUAjNlYBVABAYjS17C95UOztHLTVnquKfDMaYLKHWpYkKPzKGzDeJvcmTSaVUdt4R6feCnp31OgF7pGdncKQbKTYWYE3sVANwITtjD5azLQZxRXvHsuHHobuO8GZxpem4sbNpwj0+zOFClShf1QGa2dEXKAoIA03F8TbUmdf+E0vSaH0tZK9UiwLshBVTYeqMo05873N2jTiTa2HOYCgxZVZsvd0QzZXCPxbdysbEtlHMEjWaOEFKrTSqqLlqItRb0wGysLi4ldTZdMtVqAtTq1u7zVEKh8tMWVdRYrqdCD6xnTg8OtKmlJLhKaKi3NzlAsNY0uh/Dp7CfIJPw6ewnyCWyRqE0q/Dp7CfIJPw6ewnyCWyRqDSr8OnsJ8ok/Dp7CfKJbJGoNKvw6ewnyiT8OnsJ8olskaNKvw6ewnyCT8OnsJ8glskaNQ//Z",
+                    reseñas: [
+                        {
+                            autor: "María López",
+                            texto: "¡Excelente experiencia! La comida fue deliciosa y el trato muy profesional.",
+                            estrellas: 5
+                        },
+                        {
+                            autor: "Carlos Ruiz",
+                            texto: "Muy buen servicio y presentación. Lo recomiendo para eventos familiares.",
+                            estrellas: 4
+                        },
+                        {
+                            autor: "Ana Torres",
+                            texto: "La comida estuvo bien, aunque esperaba un poco más de variedad.",
+                            estrellas: 3
+                        }
+                    ]
+                },
+                {
+                    nombre: "Chef Ana Gómez",
+                    especialidad: "Repostería y postres creativos",
+                    imagen: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxAQDw8QEBAPEA4PDw8PDRAQDxAPDw8OFREWFhUWFRUYHSggGBslHRUVITEhJSkrLi4vFx8zODMtNygtLi8BCgoKDg0OGhAQFy0dHh8rLy0tLSstLS0tLS0rLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tN//AABEIAL4BCQMBEQACEQEDEQH/xAAcAAEBAAMBAQEBAAAAAAAAAAAAAQIDBAUGBwj/xAA+EAACAQIDBQUGBAMHBQAAAAABAgADEQQSIQUTMUFRIlJhcYEGBzKRkqEjQrHBM2JyFBWCstHh8BYkY6Lx/8QAGgEBAQADAQEAAAAAAAAAAAAAAAEDBAUCBv/EACwRAQACAQMEAgEEAgIDAAAAAAABAgMEERITITFRBUGRIjJhcRQzFSMkQqH/2gAMAwEAAhEDEQA/APtZ8K+iIFEC2gLQFoFtAsBASosBAQLCNlGgzmygnr0HrM+LT5Ms/oh4vlrTzLuXZD2+JQelifvOlHw95jvbu1Z1td/DnxGAdBci46rrNbN8dmxRvtv/AEy49VS87RLlmh4bEEikBAkBIpCFoUtAkBAQEBAloC0BaBiBAsBAtoC0CwECyoQEIsBAso34OhncDW3FiOQm3otP1skRPj7Yc+ThXf7e/SphQAtgByE+qx4q467VjaHGtebd5W5vfl9pkRA/WJjeNhw43Cob2srC5UjgfAzQ1egpmr+mNpbOHU2pPeezyCLaHjPl70mkzFu0utW0WjeEnhUhSAgICAkEhSAtAWgSAgICBjAsBAsBCECyhCLCkIsBAQPX2MtlZu8begn0nxOLjjm/tzNbbe0Q7KmIA4cfHT7TrNJnSVjq2g7o/c/tKNhWQc9ZYHi4tdfkPPT/AGnF+W08TWMkeY8t7R5O/GXPPn3SLQEKQEIQJASKQEBAkBCloEhEhVgIQlFkCBZUIFgW0BAShA9zApakvkSfC5v+k+u0GPhgrDjam2+SWFGqr1strlFzX5amwm2wO93CgsxAUakk2Ak3iCImfDmbHj8qsw66KPvr9pjnLDLGKZ8uV9pi/bRlHUEMPtr9pOtH29dC304cXUDWKkEXvccCOEw62vPBbZcH6ckbtM+RdhIC0BAQECQpIEqEKSCQEBAQMYUgWVCBYCEWAgWAlFgICB6pxCrSU5rEqBbxn2Oltyw1n+HDzRteXHst74pm71Ox6XB0/ebDw0+0G2RSLE02dKOrHPTp01bqWcgZuOnL1mtktO+zZxV7btWyNuriqeemLC17Zlb7qSJi5s/D7l8rtWpj61YMtDe0yewtTE/2ajTHiE7VQn1tJWYmO6zG3hlV2i+BZGrjLh6hArjOagoM2gfMdSAbA+BvynrHbvNJ+3jNTeItH0+pU3F+s+Wy143mP5b9J3iJWY3ogSBYEgICQJVIEgICAgSBjAsAIRYFgICBYCBZQgIFj6HRRfMAtwLXsbXJ1PDpPovjdXSaRjme8OZqsNuXKHRhqWRlCjnd/wCVTzJ5kzrtJ87RwuH2iheqi1AmIxGRW7SK4qutyvAm3XrNK37uzfptxh6OGo0aP4aZFygBgoCqtxZRpoPKePtkiJ9OfC7Tpiq9FctRlJL5SeyNOPK+vC/KeYttOz1Mbw+a94jI2FqniN2zNbXsga/aIje8Fp2rLZ7t9p7/AAFNSbtQ/CPXKACn2NvScf5HHwzTPtkwW3pD6mc9nLwJAsCQEBIEoQEBAQECQMYUgWEWAgIFgICBZQgIFgJYnbukxv5bRiH4Zjb0+83qfJZ6xtuwW02O3fZ8B7AbTyYnHYMntNiMRiaVzofxLVFHl2T6npO5EzfHF/bXjaLcX0hpVQctRMPumZ6jVWvUs97KCltNLa35TFEM8TvPtzbQwNKxp0q1UF7FtwFooBfU3Gt+UbRH8vccprtMbQ8P3m7SpUMG1MABqlLc0kHG5Fj6AG8yY6Ta0S1sl+NZfP8Auex5Wq1Ens1KVwP5kIt9iZqfLY96Rb7iV0lvp+tT59vJAkCwJAQqyIShAsBAQECQMIVRCLAsBAQEBAsoQEgQLKEAYH4R7U4yph8fVqUmNOpTxdV6bLpYl2BB6jqPOfWabvir/TmZp2vL9W9ltvviMNRqYinbeICzICUz8G7PEa36zzbaJ2ZK7zG71cZtDC0kLKFJtfs2JJk7LvafL8H9u8ZUr4rO5NrWQE6KOOk2MXaGDNHd2ew+06dLF4c3y9sIx8G7P7zX1tJvimHvT2iLP3UGfKukQJIEKQLACBZUICQWUICAga4VRCLAsBAQLAQEoQLAQEgS+R5vtBtUYSg9chSE/Kz5CfAdT4TPgxdW/F5tbjD8F2jiHxVUtlvUr1qjqo1+JjYfM29J9TjpwrER9OXktymZfv8A7Lez5wuCo0Khuyre/nrPNqbS9VvvDVtbYwqXA0v0mKassXfJ7R9gVxN8n8TKVzH4QOpnunLfsmSaxHdMP7t8Hlph86V6dg7KezVsb3sdOXKamszZ8M77b1l6w1x2h9vQpBFVASQoABJJNh1J4z5608plvbM55UgWBIFgIFgIFgJUWAgIGEKQiwLAQEBAsBKEBAsDKlTLGwF/0HnMuHBfNbjSN2O+StI3l2f3cebdOAnYp8P23tb/AONO2t9Q8L2p9iqGMFyaubLZFFQimH7xE6uPTUxxtWNmtOe0+Wv2H9gaWBLVKio9Yn8NtWyL4E85miIhjtbd9Xjb5l07Cobn+YkWA8gD85iy7veJzOgINuJEwyzx2lt2XSUIRY3vqbHX1mbD4YM3eWWJwquDcDwmaaxPliidp3hzHZoI0NmHqDOXqvi8eT9VO0tvFq5p+559RCpIIIsbGfPZcGTHO1o8OlXJW0bxLCYXsgICBYFvAsBAolRYCAgYQpACBYQgWAgICBbwECgE6DUk2AnqtZtbjH2kzt3e7hMOEUDnxbzn1+lwRhpEQ4uXJN7S2uNV8z+k2WItw85RsBkDz4RtuRMw1DBre+tunKY+nG7J1J2bCJkiIjsx957sRYwMd3Y6QNdanrwvdSCOXh/zwnm1a2jaYWLTHiXh42hkbwOvlPmPkdJGC8TXxLr6XN1I2ny0TmtogICBbwi3gIFgW8qEBAwkVYCVFgDAXhS8IXkFgJQgdmzEvUv3Rf1nU+Lxcsu8/TU1d9se0eZe5pPpnKYfsf2gVhAyB8JRkRAx4QKW04Xgam0NvC8Cqv8AtILz9P3gcW0MNnXxGomtq8EZcU1nyzYck0vEvAvPjpjadnbhZFIFgICEWBYFgICBjCkIsCyhASBAQECyoRtuPc2dQyIL/E2p6jpPq/j8HSxRv5nu4+pyc79vp0VWA1v5zfa7nwddWqV1DXKNSzC98pNO4+1oHYvOBRKAMgygY2gaqq63/lA+5lBCeRkGfE+g/eQaMWl1tfjoYnvGxD57E4c0yAeB4GfKfIaWcOTf6l2tNmjJXb003mg2CBbyC3lFgIFhFgWAgYQpCLAsBAsCQLAQEqS3YSkXdQBfUE+V9Zs6PDOXLEQxZrxWkzL6IrpafYR2cRyYlso1F9P+XnoeJ7K4lXxGMKqwU7gXYZcxUMCR4cB6SLL6hIRlAkBAXgaq72+YgaVfpKMKWMU1npjiiU2Yf1Fv9JDZ0Ot4Hm7Yp/hg81bT95zPlsfLBv6beivtk29vEvPlnXhbwLeAvAt4FBlFgUGEWAgYyKSiwhAQLAQEBA2UKLOwVRcn7CZ8GC+a3GjHfJFI3l72Cwu6W2lz8R6+E+p0mlrgptHlyM2ack922przIPgZtsLy67VRcZiRzuBH9K04Cud6AToQQByE1MGpjLltWPEM2TFwpE+3to022BSCSNbDW+nGBSIElEcG2h18rwObEvdiOlj9pBqJlHLhtn/91VxAYEPTSjl10yG+vzM8rL2QPKVHDtPCGqotYMDcdD4TFnx9THNWTFbjaJ9PnqtNlOVhYz4zLhvitteNpdyl4vG8MQZiellC8C3gUGBkDAsoQLAxkFgICUIQgUT1xt6TdZNpgiWS0yeAJmfHp8l/2w82vWvl2LQ0sSwHMKzLfzIOvlPodPgjFTjDQyX5W3ctXZlMaoalJuTU6jqb+Ousz7T7eN49N+zMdVB3VZg5sTSqgBS4HJgNM1unH9ctL/UsWTH91MZiSbgc5qfIauMNOMeZe9Lg523nxDnwf8RfX9Jz/h7/APZas/bZ1tf0xL6JTPoXMbVMDKAgYOYHn1f4j/4f8olGD1LI7W1UEi/W0kkRvOzg2HirVCjHSobj+v8A3nJxarjq7Y5ntLeyYd8FbR9PoUsP/s6zR8siYNnnbRRHUgkX5G17H0mrqcVMtJrPlnw2vS28PnnUqbH0I1BnyWfDbFbjLs0vFo3S8wva3hFgUSigwMgZQgW8DGeQlFgUT3SvKYhJnaGxquHUdqqDa18pv8gJ166HDEd53YJvkme0bOnZjK5JFJhT/K9VSC58ARw8Zt4dLir4r+WHLa33P4eqMo5D0m5Fax9NXvLjxdSmurBQR1AvMdsOOZ34wyRa0R5c2H2rSZSbgZTbiADMlZrEbPExLjxG26YPxCJtCxSXFX26p4dJOT1wmGGzsQ1apTRLu4dWYrqtNAbsWPAacvGeqR9y832iHoubk+Z/WfLarJOTLNpdLFSK1iIZ4T+IvnNr4r/ew6v/AFveptp5aT6lx24QKDAjORygYZryjQq9tyeHZ/yiQebtbGrlNNLa6Mf2nm1to3eqxvLx1Yg3GhGoPQz4zLlnrTePO7vVpHCKvo9m7Q3qgHR1+Llfxn0+h1kain8x5cjU4Onb+JZnHK7OinSm2Rz1ewJA8r/O/SbNr99nitNu8ppPD1uwqYdCNQD6THfDS8fqjd7rktXxLnOz0GoF/C5tNP8A4/DE8tmeNRaY23bhhKZHwgHodDMv+LhmP2vHUv7cWLoU1IBzKG4NbMoPQ9POauX4/FPjs2MeW+3tg2BYc1M07fGX27SyxmifLnYWJB4jjNDJitjnjZlidwTGqyi3gYzyECy7gzkDsqrNcaMxUW58AdZs6e+Kve8by8XrM/bz62Kx+ZgiUFBPZYAHKBy1OvynRjWYfOzx04WntDaCo+ZEZ/ykMthrr2ec9119PG7zOKPTjDbRqm5fdjoxyj5Lr84vrqV+9yMUenWdmM4G9rO7AeFvvNW3yNt+0PXRhf7np2tmf5j9LTxPyORelVyY/YP4Z3LHejVQ5BVvDhp5zJg+Qmb/APZ4S2Lt2fOf3RjKrBDTdRfVmIVB43B19Lzq/wCXp6xvu1uF5+n3WzaIw9FaNPQWG8YfFUbmSZytX8jbJ+inaGbFp4ieVu8ts5ktllhz21850Pi5/wDIhq6v/XL3EbW3Xh+0+scduBa44ZbG/evy9IGzL4wMSbc4Guqxt2coNxckX0vraB5+PquW3acXJv4AKo/eRXn7SpZEVRqQbvbXU6azX1NuOK0/wy4Y3vEOCfFzP27rpwOINNww6EWPAm2n3tN3QZulnifqWDU050mHyGHx+MwrsjU3ZmdnfXTMxuxv5z6Wad94aG8TD1antDXAF1sbc9JLVvCxwls2b7RYmvmCqhUaMxBCg9L8zNXPquj+5lphi3h3U8di1J1pMutgS1/DW01f+UpP0yf4rViPaLFU9Xwquo5ozH9Af0mamtpefOxODZqb2scoSmEqvm0tZigbnc21HDlPc6iseZIxNS7WrdpVwVQB9QVYgrfxawHOYp1OOPtk4PRoXsWKlWaxILZzw5mcfVZIvftO8M1Y2bhNZ6W8IXlEnlS8CwhAXgW8CywEBAQLAQEEPj/eTt2rg8PQNCoadepX7JAVuwqkvcEEEaqPWdj4bHvlm3qGlrb7U2fPYD3yYtABXw9Ctbiys9Bj/mF/SfSuU+hw/vqokAvgawPPLXRv1UQNx99OH5YLEetWkIGB982G4/2PEE8hvKQEDVV99FAajBVyehrU1HzAP6QPEr++WvmdqeCoozDKpau9TIL9Aouf9IHlj3jbQxFbDU81OjRNeiHWmgu4aquYszXOt5h1FYtitH8SyYrTF6/2/ViJ8RtDv7pA7MNjFAy1EDjroGt+86+k+UtirxvG8NLNo4vO9Z2a8c9GoMopC381j9hM2X5jeNqVeceh2ne1nLSRVAVQFUcABYCcbJktknlad29WsV7RDO8xqoMDK8CwLAohFgJRJ5UgWAgIRYC8C3lFgICAvAXjcfjfvY2oKuNWiNVwtPIT/wCR7Ow9BkHzn1PxOHhh5T/7ORrL732j6fG051Gm3crwIDAXgYVYGkwDX5ekdlh+++zO0v7Vg8PX/M9NRU8Ki9lx8wZ8XrMXSzWq72G/KkS9IzXZUgLwF4FBgUGQZAwKIFgWBYC8CSCwEBIECwECyosBeAvAQOfH4taNKpWf4KSNUbyUEzJhpzvFY+3m9uNZl/OOMxT1qj1ahu9R2d/6mNzPuKUilYrH04Frcp3KYnp5Z6jygZCBCYGmtUPQSDAGUUtA/S/dDtK9PEYUnVGWtT/pbssPmAf8U+f+Zxd65I/p1NBftNX6JOE6LEmAvAXgW8CiEZAwMgYFvAogWAgS8gt4C8BeQLwF4FvAXgW8BeAvAXgfIe9HaIo7OqJcBsQ6UV1/LfM/2Uj1nU+Jxc8/L01NZk449vuX4lnHUfOfVOO2rUHeHzEqMzVXvL8xIJvR3l+YlENUd4fMQqGovUfMQjDOOo+YkGOcdR8xA+n922N3e06IuLVlq0W16qWX/wBlWaHyVOWnn+G3o7bZYftJafJO0xLSiZpAzSihoFDQMg0gyDQMg0IyDQLmgM0D7zcr3V+kT7jp09R+HzvKfZuV7q/SI6dPUHKfZuV7q/SI6dPUHKfZuV7q/SI6dPUfg5T7NyvdX6RHTp6j8HKfZuV7q/SI6dPUfg5T7Xcr3V+kR06eo/Byn2ble6v0iOnT1H4OU+zcr3V+kR06eo/Byn2jUkH5V+Qjp09R+DlPt5q7XwhfJmpi9MVVYhQjIS/A/wCBjHTp6j8HKfa4ra2EptlZkzAZiAuawzKvIdXX5x06eo/Byn2tXGYM6M+HNmy2bIbNrpr/AEt9J6GWKxHiNiZmfLUMZgbsPwOyiVCTTUAq7Mq2NtTdDpPSMquKwSlRagbkAlVplVBpl8zHgBlF/UdYG2s2EQ2cUFOTeWKoCE11Omg0PyMDS+MwAtdsKLjMLhOGv+h+R6GB2VsNRVWbcI2UXyrSQsfADrA81tpYMKhaiAX3913KMae5z58+W4402AsTe2l4GCbUwZKruAGaotJgadA7tmdEW5DWNzUT4b2za21gZUtpYNqS1RRXK9ZKNMBKLszMVF7ITlAzXOaxABuIBtq4JAzNSWmFNPdlqdJd6HcorIb8CVPG1hqdNYkbsZtSlRNYPh6lqNI1mZadKoGTNlFgrEi+tswHwnpPHTp6heU+3qCincX6RHTp6j8HKfa7hO4v0iOnT1H4OU+zcJ3F+kR06eo/Byn2bhO4v0iOnT1H4OU+zcJ3F+kR06eo/Byn2bhO4v0iOnT1H4OU+zcp3F+kR06eo/Byt7NwndX6RHTp6j8HKfZuU7q/SI6dPUfg5T7NyvdX6RHTp6j8HKfZuV7q/SI6dPUHKfbZPaEBAQEBAQEBAjD73geQns7QCspzlWChgWAFlZyAAoAUfiNoAIFGwKevbrZjfM2ZLkkoQfhtoaaWsOWt4GVDYNFGzLmuGd1+Dss4cN+W5H4jGxv8tIGFH2fpJlyPVVlC5WBS6lXqMpAy2Ft7UFgLWa1tBYMf+msPkFLt7kMrrSzdlagTKGBtmvwPHiLwOirshWLMalUlggY5k1KOXpn4dCrMSLeF7wNJ9naBDA7w585c5tWZ0qq7Gw4nfOdOo6QO+vg1YVALo1VBTepTstXKL2s3hma3S5gclLYdAGixXNUo2yVCqK9gHCg5FAsA5sLQMqWxqCiiAgtQd6tPQfxmvdzpx7THpc+AsGD7BoNmNQGrUZgxqPl3mhWwBAAA7C6W1trAwb2eok3zVQyjLTYMpNKmQ4KJcWy2qONbnUa6Cwb22TTNOrTGdVrItNyGuwpqgQKpINhYH6ieJgd1JbAC5awAubXPnYWgZwEBAQEBAQEBAQP/2Q==",
+                    reseñas: [
+                        {
+                            autor: "Luis Martínez",
+                            texto: "Los postres fueron espectaculares, todos quedaron encantados.",
+                            estrellas: 5
+                        },
+                        {
+                            autor: "Sofía Ramírez",
+                            texto: "Muy creativa y amable, volvería a contratarla.",
+                            estrellas: 4
+                        },
+                        {
+                            autor: "Pedro Sánchez",
+                            texto: "Los postres estaban ricos, pero algunos eran muy dulces para mi gusto.",
+                            estrellas: 3
+                        }
+                    ]
+                },
+                {
+                    nombre: "Chef Luis Rodríguez",
+                    especialidad: "Parrillero y cocina al aire libre",
+                    imagen: "data:image/jpeg;base64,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",
+                    reseñas: [
+                        {
+                            autor: "Gabriela Fernández",
+                            texto: "La carne estaba en su punto, todos disfrutamos mucho.",
+                            estrellas: 5
+                        },
+                        {
+                            autor: "Miguel Castro",
+                            texto: "Buen ambiente y excelente sazón.",
+                            estrellas: 4
+                        },
+                        {
+                            autor: "Laura Gómez",
+                            texto: "La comida fue aceptable, pero el servicio podría mejorar.",
+                            estrellas: 3
+                        }
+                    ]
+                }
+            ];
+
+            const appContent = document.getElementById('app-content');
+            appContent.innerHTML = `
+                <section class="py-12">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-8">Nuestros Chefs Estelares</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        ${chefs.map((chef, idx) => `
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-2xl transition cursor-pointer group" onclick="renderChefProfile(${idx})">
+                            <img src="${chef.imagen}" alt="Chef" class="w-full h-48 object-cover group-hover:scale-105 transition">
+                            <div class="p-4">
+                                <h3 class="text-xl font-semibold text-gray-800 flex items-center gap-2"><i class="fa-solid fa-hat-chef text-green-500"></i> ${chef.nombre}</h3>
+                                <p class="text-gray-600 mb-2">${chef.especialidad}</p>
+                                <div>
+                                    ${renderStars(Math.round((chef.reseñas[0].estrellas + chef.reseñas[1].estrellas + chef.reseñas[2].estrellas)/3))}
+                                </div>
+                            </div>
+                        </div>
+                        `).join('')}
+                    </div>
+                    <div class="text-center mt-8">
+                        <a href="#" onclick="renderHomePage()" class="text-sm font-medium text-gray-600 hover:text-green-700">Volver al inicio</a>
+                    </div>
+                </section>
+            `;
+
+            window._chefs = chefs;
+        }
+
+        function renderStars(rating) {
+            let html = '';
+            for (let i = 1; i <= 5; i++) {
+                html += `<i class="fa-solid fa-star ${i <= rating ? 'text-yellow-400' : 'text-gray-300'}"></i>`;
+            }
+            return `<span class="text-lg">${html}</span>`;
+        }
+
+        function renderChefProfile(idx) {
+            const chef = window._chefs[idx];
+            // expose current chef for calculator
+            window.currentChef = chef;
+            const appContent = document.getElementById('app-content');
+            appContent.innerHTML = `
+                <section class="py-12 max-w-2xl mx-auto">
+                    <button onclick="renderChefList()" class="text-sm font-medium text-gray-600 hover:text-green-700 mb-6 flex items-center gap-2"><i class="fa-solid fa-arrow-left"></i> Volver a la lista de chefs</button>
+                    <div class="bg-white rounded-lg shadow-md p-6 flex flex-col items-center">
+                        <img src="${chef.imagen}" alt="${chef.nombre}" class="w-40 h-40 object-cover rounded-full mb-4 shadow border-4 border-green-100">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-2 flex items-center gap-2"><i class="fa-solid fa-hat-chef text-green-500"></i> ${chef.nombre}</h2>
+                        <p class="text-green-600 mb-4">${chef.especialidad}</p>
+                        <div class="mb-4">${renderStars(Math.round((chef.reseñas[0].estrellas + chef.reseñas[1].estrellas + chef.reseñas[2].estrellas)/3))}</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-4">Reseñas</h3>
+                        <div class="space-y-4 w-full">
+                            ${chef.reseñas.map(r => `
+                                <div class="bg-gray-50 rounded-lg p-4 shadow flex flex-col">
+                                    <div class="flex items-center mb-2">
+                                        <span class="font-semibold text-gray-700 mr-2"><i class="fa-solid fa-user"></i> ${r.autor}</span>
+                                        <span>
+                                            ${renderStars(r.estrellas)}
+                                        </span>
+                                    </div>
+                                    <p class="text-gray-600">${r.texto}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- Booking Calculator -->
+                        <div class="w-full mt-8 max-w-md">
+                            <h3 class="text-lg font-bold mb-4">Calculadora de Reserva</h3>
+                            <div class="mb-3">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Fecha del evento</label>
+                                <input id="booking-date" type="date" class="w-full border border-gray-300 rounded-md p-2" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Horas de servicio (<span id="hours-value">4</span> hrs)</label>
+                                <input id="booking-hours" type="range" min="2" max="8" step="0.5" value="2" class="w-full" />
+                                <div class="flex gap-2 mt-2">
+                                    <button type="button" class="quick-hour-btn" onclick="setQuickHours(this,2)">2h</button>
+                                    <button type="button" class="quick-hour-btn active" onclick="setQuickHours(this,4)">4h</button>
+                                    <button type="button" class="quick-hour-btn" onclick="setQuickHours(this,6)">6h</button>
+                                    <button type="button" class="quick-hour-btn" onclick="setQuickHours(this,8)">8h</button>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Invitados</label>
+                                <input id="booking-guests" type="number" min="1" value="10" class="w-full border border-gray-300 rounded-md p-2" />
+                            </div>
+
+                            <div class="mt-4 bg-green-50 p-4 rounded-md">
+                                <div class="flex justify-between mb-2"><span>Tarifa por hora</span><strong id="booking-base-price">${formatCurrencyCOP(40000)} / h</strong></div>
+                                <div class="flex justify-between mb-2"><span>Horas adicionales</span><strong id="booking-extra-price">${formatCurrencyCOP(0)}</strong></div>
+                                <div class="flex justify-between mb-2"><span>Recargo por invitados</span><strong id="booking-guest-price">${formatCurrencyCOP(0)}</strong></div>
+                                <div class="flex justify-between mb-2"><span>Comisión Brindo</span><strong id="booking-brindo-fee">${formatCurrencyCOP(0)}</strong></div>
+                                <hr class="my-2" />
+                                <div class="flex justify-between text-lg"><span>Total estimado</span><strong id="booking-total-price">${formatCurrencyCOP(80000)}</strong></div>
+                            </div>
+
+                            <div class="mt-4">
+                                <button id="booking-confirm-btn" class="mt-3 bg-green-600 text-white font-semibold py-2 px-6 rounded-full hover:bg-green-700 transition shadow w-full">Confirmar y Solicitar →</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+            `;
+
+            // initialize calculator values
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('booking-date').value = today;
+
+            // attach listeners
+            const guestsInput = document.getElementById('booking-guests');
+            const hoursInput = document.getElementById('booking-hours');
+            const confirmBtn = document.getElementById('booking-confirm-btn');
+            // unify listener registration and avoid duplicates
+            [hoursInput, guestsInput].forEach(el => {
+                el.removeEventListener && el.removeEventListener('input', updateBookingPrice);
+                el.addEventListener('input', updateBookingPrice);
+                el.addEventListener('change', updateBookingPrice);
+            });
+            confirmBtn.onclick = () => alert('Reserva simulada: ' + document.getElementById('booking-total-price').textContent);
+            // initial calc
+            updateBookingPrice();
+         }
+
+        // Página de contacto
+        function renderContactPage() {
+            const appContent = document.getElementById('app-content');
+            appContent.innerHTML = `
+                <section class="py-12 max-w-xl mx-auto">
+                    <h2 class="text-3xl font-bold text-gray-900 text-center mb-6">Contáctanos</h2>
+                    <form class="bg-white rounded-lg shadow-md p-6 space-y-4">
+                        <div>
+                            <label for="nombre" class="block text-gray-700 font-medium mb-1">Nombre</label>
+                            <input type="text" id="nombre" class="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-green-500" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-700 font-medium mb-1">Correo electrónico</label>
+                            <input type="email" id="email" class="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-green-500" required>
+                        </div>
+                        <div>
+                            <label for="mensaje" class="block text-gray-700 font-medium mb-1">Mensaje</label>
+                            <textarea id="mensaje" rows="4" class="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-green-500" required></textarea>
+                        </div>
+                        <button type="submit" onclick="event.preventDefault(); alert('¡Gracias por contactarnos! Te responderemos pronto.')" class="bg-green-600 text-white font-semibold py-2 px-6 rounded-full hover:bg-green-700 transition shadow flex items-center gap-2"><i class="fa-solid fa-paper-plane"></i> Enviar</button>
+                    </form>
+                    <div class="text-center mt-6">
+                        <a href="#" onclick="renderHomePage()" class="text-sm font-medium text-gray-600 hover:text-green-700">Volver al inicio</a>
+                    </div>
+                </section>
+            `;
+        }
+
+        // Página del proyecto
+        function renderProjectPage() {
+            const appContent = document.getElementById('app-content');
+            appContent.innerHTML = `
+                <section class="py-12 max-w-3xl mx-auto space-y-6">
+                    <h2 class="text-3xl font-bold text-gray-900 text-center mb-4">Conoce Nuestro Proyecto</h2>
+
+                    <div class="bg-white rounded-lg shadow-md p-6 text-gray-700 space-y-4">
+                        <p>Brindo es una plataforma que conecta personas con habilidades con quienes necesitan servicios por horas o por evento. Ayudamos a generar ingresos adicionales de forma formal, segura y flexible, con contratos claros y pagos protegidos.</p>
+
+                        <h3 class="text-xl font-semibold mt-4">Misión</h3>
+                        <p>Impulsar ingresos justos y oportunidades reales para más personas, formalizando el trabajo por horas con reglas claras y tecnología simple.</p>
+
+                        <h3 class="text-xl font-semibold mt-4">Visión</h3>
+                        <p>Ser la plataforma líder en Colombia y LATAM que profesionaliza el trabajo por demanda, elevando estándares de calidad, confianza e inclusión financiera.</p>
+
+                        <h3 class="text-xl font-semibold mt-4">Cómo funciona</h3>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>Publica qué necesitas o qué sabes hacer.</li>
+                            <li>Cotiza por horas con precio claro según invitados y extras.</li>
+                            <li>Paga seguro (escrow). El dinero se libera al finalizar el servicio.</li>
+                            <li>Califica la experiencia y recibe soporte cuando lo necesites.</li>
+                        </ul>
+
+                        <h3 class="text-xl font-semibold mt-4">Precios simples</h3>
+                        <p class="font-medium">Tarifa base: <strong>$40.000 COP por hora</strong> (incluye hasta 10 invitados).</p>
+                        <p class="mt-2">Más invitados (por rangos):</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>11–25: +$10.000/h</li>
+                            <li>26–50: +$20.000/h</li>
+                            <li>51–100: +$35.000/h</li>
+                            <li>101+: cotización personalizada</li>
+                        </ul>
+                        <p class="mt-2">Mínimo de reserva: <strong>2 horas</strong>. La comisión de Brindo es de <strong>$5.000 por hora</strong> y ya está contemplada en el desglose.</p>
+
+                        <h3 class="text-xl font-semibold mt-4">Impacto social</h3>
+                        <p>Formalización sencilla para prestadores independientes (contratos, trazabilidad y guía de seguridad social). Inclusión: oportunidades para jóvenes, madres cabeza de hogar, adultos mayores y personas en reintegración laboral. Educación financiera básica y reconocimientos por buen cumplimiento.</p>
+
+                        <h3 class="text-xl font-semibold mt-4">Modelo de negocio</h3>
+                        <p>Comisión por hora en cada servicio. Planes premium opcionales para mayor visibilidad y herramientas pro. Alianzas con seguros y servicios complementarios.</p>
+
+                        <h3 class="text-xl font-semibold mt-4">Confianza y seguridad</h3>
+                        <p>Pagos protegidos hasta la confirmación de servicio. Verificación de identidad y perfiles con reseñas. Política de cancelación clara y soporte dedicado.</p>
+
+                        <h3 class="text-xl font-semibold mt-4">Nota legal</h3>
+                        <p>Brindo es un intermediario tecnológico. Los servicios son prestados por contratistas independientes, quienes administran su tiempo y métodos. Cada prestador es responsable de sus aportes a seguridad social y obligaciones tributarias. Este marco está en revisión legal especializada.</p>
+
+                        <div class="mt-4 text-center">
+                            <p class="text-sm text-gray-500">¿Listo para publicar o contratar? <a href="#" onclick="renderChefList()" class="text-green-600 font-medium">Ver chefs</a> · <a href="#" onclick="renderContactPage()" class="text-blue-600 font-medium">Contáctanos</a></p>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        window.onload = function() {
+            renderHomePage();
+
+            // Make functions globally accessible for inline HTML calls
+            window.toggleMenu = toggleMenu;
+            window.scrollToBooking = scrollToBooking;
+            window.adjustTime = adjustTime;
+            window.updatePrice = updatePrice;
+            window.setQuickHours = setQuickHours;
+            window.nextStep = nextStep;
+            window.prevStep = prevStep;
+            window.openModalDetails = openModalDetails;
+            window.closeModal = closeModal;
+            window.toggleProfessionalSelection = toggleProfessionalSelection;
+            window.selectProfessionalFromModal = selectProfessionalFromModal;
+            window.showMessage = showMessage;
+            window.toggleFavBadge = toggleFavBadge;
+        };
+
+        /* Helper: format COP */
+        function formatCurrencyCOP(value) {
+            return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(Math.round(value));
+        }
+
+        /* Booking calculation using your rules */
+        function updateBookingPrice() {
+            // constants
+            const TARIFA_POR_HORA = 40000; // COP/h
+            const BRINDO_FEE_PER_H = 5000; // COP/h
+            const MIN_HOURS = 2;
+            const MINIMUM_COST = 80000;
+
+            const hoursEl = document.getElementById('booking-hours');
+            const guestsEl = document.getElementById('booking-guests');
+            let hours = Number(hoursEl?.value) || MIN_HOURS;
+            if (hours < MIN_HOURS) hours = MIN_HOURS;
+            hoursEl.value = hours;
+            document.getElementById('hours-value').textContent = (hours % 1 === 0 ? hours : hours.toFixed(1));
+
+            const guests = Math.max(0, Number(guestsEl?.value) || 0);
+
+            // guest surcharge tiers per hour
+            let guestSurchargePerHour = 0;
+            if (guests <= 10) guestSurchargePerHour = 0;
+            else if (guests <= 25) guestSurchargePerHour = 10000;
+            else if (guests <= 50) guestSurchargePerHour = 20000;
+            else guestSurchargePerHour = 35000;
+
+            const base_total = TARIFA_POR_HORA * hours;
+            const guests_total = guestSurchargePerHour * hours;
+            const brindo_fee_total = BRINDO_FEE_PER_H * hours;
+            const total_customer = base_total + guests_total + brindo_fee_total;
+
+            // apply minimum
+            const final_total = Math.max(total_customer, MINIMUM_COST);
+
+            // extra hours cost (hours beyond 1) for display
+            const extraHours = Math.max(0, hours - 1);
+            const extra_hours_cost = extraHours * TARIFA_POR_HORA;
+
+            document.getElementById('booking-base-price').textContent = formatCurrencyCOP(TARIFA_POR_HORA) + ' / h';
+            document.getElementById('booking-extra-price').textContent = formatCurrencyCOP(extra_hours_cost);
+            document.getElementById('booking-guest-price').textContent = formatCurrencyCOP(guests_total);
+            document.getElementById('booking-brindo-fee').textContent = formatCurrencyCOP(brindo_fee_total);
+            document.getElementById('booking-total-price').textContent = formatCurrencyCOP(final_total);
+        }
+
+        function setQuickHours(button, hours) {
+            document.querySelectorAll('.quick-hour-btn').forEach(b => b.classList.remove('active'));
+            button.classList.add('active');
+            const hoursEl = document.getElementById('booking-hours');
+            if (hoursEl) {
+                hoursEl.value = hours;
+                updateBookingPrice();
+            }
+        }
+
+        function toggleFavBadge() {
+            const countEl = document.getElementById('favorites-count');
+            let count = Number(countEl.textContent) || 0;
+            count = count + 1;
+            countEl.textContent = count;
+            // simple visual feedback
+            const leftBadge = document.getElementById('left-fav-badge');
+            if (leftBadge) {
+                leftBadge.classList.add('visible');
+            }
+        }
+
+        function showMessage(title, text) {
+            alert(title + '\\n\\n' + text);
+        }
+    </script>
+
+</body>
+</html>
